@@ -1,3 +1,6 @@
+// Hollowmere — 144 rooms, 72 haunts, 96 relics: a torch-cone horror game.
+// This entrypoint hands the static game in game/ plus screenshots/ to the
+// grader output and writes dossier.json with the kit's vendored library.
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -21,6 +24,8 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const hollowmereBanner = 'Hollowmere: handing in 144 rooms, 72 haunts and 96 relics.';
+console.error(hollowmereBanner);
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
